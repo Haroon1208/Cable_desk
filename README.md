@@ -1,12 +1,7 @@
-# CableDesk — local mobile-friendly demo
+# Iqbal Cable Network — mobile-friendly operator workspace
 
-Open http://localhost:5173 on this computer while the server is running.
-To restart, double-click `Start CableDesk.cmd` or run `node server.mjs`.
-Open http://localhost:5173/login. The first registration creates the workspace owner; after that registration is closed and login is required for the dashboard and customer-data JSON.
-Registration also asks a security question. If the password is forgotten, use **Forgot password?** on the sign-in page: enter the owner email, answer that security question, then choose a new password. Resetting signs every session out.
-Authentication uses local SQLite with scrypt password hashing and HttpOnly, SameSite=Strict session cookies. Login attempts and reset attempts are rate-limited and authentication requests are same-origin checked.
-If the security question is forgotten too, double-click `Reset Password.cmd` in the CableDesk folder (or run `node scripts/reset-password.mjs`). It sets a new email, password and security question directly, so it needs no old password — it works because it runs on this computer.
-This is local sign-in, not multi-user hosting. Customer records are stored in a server-side SQLite database (`private/store.sqlite`) on this computer, so every signed-in session on this PC sees the same list; the browser only keeps an offline copy for when the server is unreachable. Losing private/account data or not keeping backups can lock you out. Set `AUTH_SECURE_COOKIE=1` when the app is served over HTTPS in a future private deployment.
+Open http://localhost:5173 while the server is running. To restart, double-click `Start CableDesk.cmd` or run `node server.mjs`.
+Login is OFF for now as requested: the dashboard opens directly. Customer records live in Supabase (`public.customers`), with an offline copy in the browser. Set `CABLEDESK_AUTH=on` to restore the optional local owner login (first registration creates the owner; later registrations close; scrypt hashing, HttpOnly SameSite=Strict cookies, rate limiting, security-question recovery and `Reset Password.cmd` / `node scripts/reset-password.mjs` fallback). Set `AUTH_SECURE_COOKIE=1` when serving that login over HTTPS.
 
 
 ## Imported data

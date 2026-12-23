@@ -27,6 +27,7 @@ services:
       - key: ALLOWED_HOSTS
         sync: false
       # Extra frontend origins (comma-separated), e.g. a Vercel URL.
-      # GitHub Pages (https://haroon1208.github.io) is allowed by default.
+      # GitHub Pages (https://haroon1208.github.io) and
+      # Netlify (https://cable-desk-frontend.netlify.app) are allowed by default.
       - key: CABLEDESK_ALLOWED_ORIGINS
         value: ""

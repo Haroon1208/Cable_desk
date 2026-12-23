@@ -53,14 +53,16 @@ catch(error){console.warn('CableDesk startup seed skipped:',error.message);}
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.ico':'image/x-icon'};
 const publicFiles=new Set(['/login','/register','/auth.html','/auth-page.js','/auth.css','/style.css','/fonts.css','/icon.svg','/logo.png','/logo-icon.png']);
 const baseOrigins=new Set([`http://localhost:${port}`,`http://127.0.0.1:${port}`]);
-// Cross-origin frontend (React app on GitHub Pages, Vite dev server, or any
-// extra origin listed in CABLEDESK_ALLOWED_ORIGINS). Auth is off, so only
-// read/write of the customer API is exposed — no cookies or auth endpoints.
+// Cross-origin React frontend origins. Scoped to this project's own hosts
+// (plus any extra origins in CABLEDESK_ALLOWED_ORIGINS) because auth is off.
 const corsOrigins=new Set([
   'https://haroon1208.github.io',
+  'https://cable-desk-frontend.netlify.app',
   'http://localhost:5174','http://127.0.0.1:5174',
   ...(process.env.CABLEDESK_ALLOWED_ORIGINS||'').split(',').map(s=>s.trim()).filter(Boolean),
 ]);
+const corsAllowed=origin=>corsOrigins.has(origin)||
+  /^https:\/\/deploy-preview-\d+--cable-desk-frontend\.netlify\.app$/.test(origin);
 const securityHeaders={
   'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin',
   'Content-Security-Policy':"default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
@@ -89,7 +91,7 @@ http.createServer(async(req,res)=>{
     const url=new URL(req.url,`http://${host||'localhost'}`);
     const pathname=decodeURIComponent(url.pathname);
     const origin=req.headers.origin||'';
-    const corsOK=Boolean(origin)&&corsOrigins.has(origin)&&pathname.startsWith('/api/');
+    const corsOK=Boolean(origin)&&corsAllowed(origin)&&pathname.startsWith('/api/');
     if(corsOK){
       res.setHeader('Access-Control-Allow-Origin',origin);
       res.setHeader('Vary','Origin');

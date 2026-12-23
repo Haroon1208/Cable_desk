@@ -48,7 +48,7 @@ Selecting **Unpaid** opens an amount popup (INR, positive amount, up to two deci
 - Auth is disabled by default (`CABLEDESK_AUTH=off`); no local `auth.sqlite` is created. `CABLEDESK_AUTH=on` restores local owner login. Set `CABLEDESK_STORE=sqlite` to force local-only customer storage (also used by the test suite, which sets `CABLEDESK_AUTH=on`).
 
 ## Deploy on Render
-- `render.yaml` is a Render Blueprint: Node 22, `npm install --omit=dev`, `node server.mjs`, health check `/api/health`.
+- `render.yaml` is a Render Blueprint: Node 22, no build step (backend uses Node built-ins only), `node server.mjs`, health check `/api/health`. The server refuses to start on Render if `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` are missing, so a misconfigured deploy cannot silently show an empty list.
 - Push this folder to GitHub, then Render Dashboard → New → Blueprint → connect the repo. Fill in `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (and `ALLOWED_HOSTS` only if attaching a custom domain). `.env` is gitignored, so secrets are never committed.
 - Render injects `PORT` and `RENDER_EXTERNAL_HOSTNAME`; the server binds `0.0.0.0`, validates Host/Origin against the Render hostname, and serves `/api/health`. Customer data lives in Supabase, so Render's ephemeral disk is fine.
 - Auth is off as requested: anyone with the URL can view and edit customer records. Set `CABLEDESK_AUTH=on` before sharing the public link. Render's free plan sleeps after ~15 minutes of inactivity (first request takes ~30–60 seconds to wake).

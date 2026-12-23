@@ -25,6 +25,15 @@ const privateDir=process.env.CABLEDESK_PRIVATE_DIR||path.join(base,'private');
 const authEnabled=process.env.CABLEDESK_AUTH==='on';
 const auth=authEnabled?createAuth(privateDir):null;
 const useSupabase=process.env.CABLEDESK_STORE!=='sqlite'&&Boolean(process.env.SUPABASE_URL&&process.env.SUPABASE_SERVICE_ROLE_KEY);
+// Render's disk is ephemeral: without Supabase the deployed app would show an
+// empty list. Fail loudly instead of starting with the wrong database.
+if(onRender&&!useSupabase){
+  console.error('Render deployment requires SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the Render dashboard environment.');
+  process.exit(1);
+}
+if(onRender&&!authEnabled){
+  console.warn('WARNING: auth is OFF — anyone with this URL can view and edit customer data. Set CABLEDESK_AUTH=on to require owner login.');
+}
 const store=useSupabase
   ?createSupabaseStore({url:process.env.SUPABASE_URL,key:process.env.SUPABASE_SERVICE_ROLE_KEY})
   :createStore(privateDir);
@@ -62,7 +71,9 @@ http.createServer(async(req,res)=>{
   for(const [name,value] of Object.entries(securityHeaders))res.setHeader(name,value);
   try{
     const host=String(req.headers['x-forwarded-host']||req.headers.host||'').toLowerCase().split(',')[0].trim();
-    const hostOK=allowedHosts.has(host)||(onRender&&host.endsWith('.onrender.com'));
+    // On Render the proxy sets X-Forwarded-Host to the requested hostname, so
+    // custom domains work automatically; outside Render only allowedHosts wins.
+    const hostOK=allowedHosts.has(host)||(onRender&&(host.endsWith('.onrender.com')||Boolean(req.headers['x-forwarded-host'])));
     if(!hostOK)return json(res,403,{error:'Invalid host.'});
     const allowedOrigins=new Set(baseOrigins);
     // Render sends x-forwarded-proto: https; allow either scheme for the same host.

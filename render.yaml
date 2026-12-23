@@ -7,7 +7,8 @@ services:
     runtime: node
     plan: free
     region: singapore
-    buildCommand: npm install --omit=dev
+    # The backend uses only Node built-ins; no npm install is needed to start it.
+    buildCommand: echo "No build step required"
     startCommand: node server.mjs
     healthCheckPath: /api/health
     envVars:

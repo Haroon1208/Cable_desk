@@ -26,3 +26,7 @@ services:
       # Only needed if you attach a custom domain, e.g. "cable.example.com".
       - key: ALLOWED_HOSTS
         sync: false
+      # Extra frontend origins (comma-separated), e.g. a Vercel URL.
+      # GitHub Pages (https://haroon1208.github.io) is allowed by default.
+      - key: CABLEDESK_ALLOWED_ORIGINS
+        value: ""

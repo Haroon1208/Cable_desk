@@ -52,6 +52,7 @@ Selecting **Unpaid** opens an amount popup (INR, positive amount, up to two deci
 - Push this folder to GitHub, then Render Dashboard → New → Blueprint → connect the repo. Fill in `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (and `ALLOWED_HOSTS` only if attaching a custom domain). `.env` is gitignored, so secrets are never committed.
 - Render injects `PORT` and `RENDER_EXTERNAL_HOSTNAME`; the server binds `0.0.0.0`, validates Host/Origin against the Render hostname, and serves `/api/health`. Customer data lives in Supabase, so Render's ephemeral disk is fine.
 - Auth is off as requested: anyone with the URL can view and edit customer records. Set `CABLEDESK_AUTH=on` before sharing the public link. Render's free plan sleeps after ~15 minutes of inactivity (first request takes ~30–60 seconds to wake).
+- The React frontend lives in a separate repo (`Haroon1208/cable_desk_frontend`, deployed to GitHub Pages). `/api/*` allows CORS from `https://haroon1208.github.io`, `http://localhost:5174`, and any extra origins in `CABLEDESK_ALLOWED_ORIGINS`.
 
 ## Checks
 `python import_excel.py` imports only Sheet1, verifies the Excel hash did not change, and refreshes the read-only data copy.

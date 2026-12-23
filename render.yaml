@@ -1,0 +1,27 @@
+# Render Blueprint — Iqbal Cable Network backend
+# Deploy: Render Dashboard -> New -> Blueprint -> connect this repo -> Apply.
+# Customer data lives in Supabase, so Render's ephemeral disk is fine.
+services:
+  - type: web
+    name: iqbal-cable-network
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: node server.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Set these in the Render dashboard (and on Blueprint creation).
+      # Never commit real secrets to this file.
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      # Login is off for now as requested. Set to "on" before sharing the URL publicly.
+      - key: CABLEDESK_AUTH
+        value: "off"
+      # Only needed if you attach a custom domain, e.g. "cable.example.com".
+      - key: ALLOWED_HOSTS
+        sync: false

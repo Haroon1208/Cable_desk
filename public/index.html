@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#6c4ce4">
+  <title>CableDesk · Your local cable, organised</title>
+  <link rel="icon" type="image/png" href="/logo-icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/sidebar.css">
+  <link rel="stylesheet" href="/transfer.css">
+  <script type="module" src="/session-guard.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-icon"><img src="/logo.png" alt="ICN"></span> Cable<span>Desk</span><small>OPERATOR WORKSPACE</small></a>
+    <div class="sidebar-scroll">
+    <div class="workspace"><div class="workspace-icon"><img src="/logo.png" alt=""></div><div><strong>Iqbal Cable Network</strong><small>GTPL · Local operator</small></div><span class="live-dot"></span></div>
+    <div class="nav-label">WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <button class="nav active" data-view="all"><span>▦</span> Overview</button>
+      <button class="nav" data-view="customers"><span>♙</span> All customers <b id="nav-count">—</b></button>
+      <button class="nav" data-view="lanes"><span>⌘</span> Lanes & areas</button>
+      <button class="nav" data-view="reminders"><span>♧</span> Renewal reminders <b id="nav-due">0</b></button>
+      <button class="nav" data-view="review"><span>◷</span> Import review</button>
+    </nav>
+    <div class="sidebar-card"><span>✦</span><strong>Less paperwork.<br>More peace of mind.</strong><p>Aapka cable business,<br>ab ek jagah.</p><span class="mini-line"></span></div>
+    </div>
+    <div class="sidebar-footer">
+    <div class="local-note"><span class="live-dot"></span> Iqbal Cable Network<small>Synced with Supabase</small></div>
+    <div class="profile"><div class="avatar">OP</div><div><strong>Cable operator</strong><small>Open workspace</small></div></div>
+    </div>
+  </aside>
+  <div class="app">
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div><div class="top-actions"><span class="demo-chip">DEMO WORKSPACE</span><button class="icon-button" id="bell" title="View renewal reminders" aria-label="View renewal reminders">♧<i id="bell-dot"></i></button><div class="avatar small">OP</div></div></header>
+    <main>
+      <section class="page-heading"><div><div class="eyebrow">YOUR NETWORK, AT A GLANCE</div><h1 id="page-title">A little more organised.<span>Every day.</span></h1><p id="page-subtitle">Customers, connections aur renewals.</p></div><div class="heading-actions"><div id="today-label"></div><button class="button secondary" id="import">↑ Import</button><button class="button secondary" id="export">↓ Export</button><button class="button primary" id="add-customer">＋ Add customer</button></div></section>
+      <section class="stats" aria-label="Network summary" id="stats"></section>
+      <div class="content-grid">
+        <section class="customer-panel">
+          <div class="panel-heading"><div><h2 id="list-title">Your connections <span id="list-count"></span></h2><p>Every customer. Every lane. All in order.</p></div><div class="view-switch"><button class="selected" id="group-view" title="Group by address">▤ By lane</button><button id="flat-view" title="All customers">☷ All</button></div></div>
+          <div class="filter-row"><label class="search"><span>⌕</span><input id="search" placeholder="Search name, box no. or mobile…" aria-label="Search customers"></label><select id="lane-filter" aria-label="Filter by lane"><option value="">All lanes</option></select></div>
+          <div class="filter-row secondary-filters"><div class="tabs"><button class="tab selected" data-tab="all">All boxes</button><button class="tab" data-tab="Active">Active</button><button class="tab" data-tab="Deactive">Deactive</button><button class="tab" data-tab="due">Due soon</button></div><select id="payment-filter" aria-label="Filter by payment"><option value="">All payments</option><option>Paid</option><option>Unpaid</option><option>Not set</option></select></div>
+          <div id="customer-list" aria-live="polite"><div class="empty">Loading your connections…</div></div>
+          <div class="list-footer"><span id="result-count"></span><span>Changes auto-save on the server <span class="save-dot">●</span></span></div>
+        </section>
+        <aside class="right-column">
+          <section class="reminder-panel"><div class="section-top"><span class="round-icon amber">◷</span><span class="tiny-tag">STAY A STEP AHEAD</span></div><h2>Never miss a renewal.</h2><p>Kal band hone wale boxes,<br>aaj hi dekh lijiye.</p><div class="reminder-number"><strong id="tomorrow-count">0</strong><span>expiring tomorrow</span></div><div id="reminder-list"></div><button id="enable-notifications" class="button notification-button">♧ Enable browser alerts</button><small class="disclaimer">Alerts work while this app is open. Background / WhatsApp reminders need a live backend.</small></section>
+          <section class="area-panel"><div class="section-title"><h3>Your neighbourhood</h3><span>⌘</span></div><p>Connections by lane & area</p><div id="area-list"></div><button class="text-button" id="show-areas">Explore all areas →</button></section>
+          <section class="safe-card"><span>♧</span><div><strong>Your records are safe.</strong><p>We only read your Excel. App changes never modify the original file.</p></div></section>
+        </aside>
+      </div>
+      <footer>CableDesk <span>•</span> Built for your neighbourhood network.<span class="footer-right">LOCAL DEMO · PRIVATE WORKSPACE</span></footer>
+    </main>
+  </div>
+  <dialog id="editor"><form id="editor-form"><div class="modal-header"><div><div class="eyebrow" id="modal-eyebrow">CONNECTION DETAILS</div><h2 id="modal-title">Renew subscription</h2></div><button type="button" class="icon-button" id="close-editor" aria-label="Close">✕</button></div><div id="modal-body"></div><div class="modal-footer"><button type="button" class="button secondary" id="cancel-editor">Cancel</button><button class="button primary" type="submit">Save changes</button></div></form></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
